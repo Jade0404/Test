@@ -15,6 +15,7 @@ const pages = {
 function navigateTo(pageId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.querySelectorAll('.bottom-nav-item').forEach(l => l.classList.remove('active'));
 
   const page = document.getElementById('page-' + pageId);
   if (page) page.classList.add('active');
@@ -22,7 +23,15 @@ function navigateTo(pageId) {
   const link = document.querySelector(`.nav-link[data-page="${pageId}"]`);
   if (link) link.classList.add('active');
 
+  const bottomLink = document.querySelector(`.bottom-nav-item[data-page="${pageId}"]`);
+  if (bottomLink) bottomLink.classList.add('active');
+
   document.getElementById('breadcrumb').textContent = pages[pageId] || pageId;
+
+  // Scroll content to top on mobile
+  const contentArea = document.querySelector('.content-area');
+  if (contentArea) contentArea.scrollTop = 0;
+  window.scrollTo(0, 0);
 
   if (pageId === 'dashboard') renderDashboard();
   if (pageId === 'alerts')   renderAlerts('all');
@@ -279,14 +288,16 @@ const patients = [
 function updateAlertCounts() {
   const urgent = patients.filter(p => p.level === 'urgent').length;
   const watch  = patients.filter(p => p.level === 'watch').length;
-  const urgentEl = document.getElementById('urgentCount');
-  const watchEl  = document.getElementById('watchCount');
-  const badge    = document.getElementById('alertBadge');
-  const notif    = document.querySelector('.notif-badge');
-  if (urgentEl) urgentEl.textContent = urgent;
-  if (watchEl)  watchEl.textContent  = watch;
-  if (badge)    badge.textContent    = urgent;
-  if (notif)    notif.textContent    = urgent;
+  const urgentEl       = document.getElementById('urgentCount');
+  const watchEl        = document.getElementById('watchCount');
+  const badge          = document.getElementById('alertBadge');
+  const notif          = document.querySelector('.notif-badge');
+  const bottomBadge    = document.getElementById('bottomAlertBadge');
+  if (urgentEl)    urgentEl.textContent    = urgent;
+  if (watchEl)     watchEl.textContent     = watch;
+  if (badge)       badge.textContent       = urgent;
+  if (notif)       notif.textContent       = urgent;
+  if (bottomBadge) bottomBadge.textContent = urgent;
 }
 
 // ===== ALERTS PAGE =====

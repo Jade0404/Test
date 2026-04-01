@@ -44,6 +44,8 @@ body {
   height: 100vh;
   overflow: hidden;
 }
+/* Bottom nav hidden on desktop by default */
+.bottom-nav { display: none; }
 a { text-decoration: none; cursor: pointer; color: inherit; }
 button { cursor: pointer; font-family: inherit; }
 input, select, textarea { font-family: inherit; }
@@ -892,17 +894,179 @@ canvas { max-width: 100%; }
 }
 
 /* ===== RESPONSIVE ===== */
+
+/* --- Tablet landscape (≤ 1100px) --- */
 @media (max-width: 1100px) {
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
   .report-grid { grid-template-columns: repeat(2, 1fr); }
   .report-grid .span2 { grid-column: span 2; }
 }
-@media (max-width: 768px) {
-  :root { --sidebar-w: 220px; }
+
+/* --- Tablet portrait (≤ 900px) --- */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 64px; }
+  .sidebar { width: 64px; min-width: 64px; }
+  .sidebar .brand-text,
+  .sidebar .nav-label,
+  .sidebar .nav-link span,
+  .sidebar .nav-badge,
+  .sidebar .user-info { display: none; }
+  .sidebar .sidebar-brand { justify-content: center; padding: 16px 0; }
+  .sidebar .nav-link { justify-content: center; padding: 13px 0; }
+  .sidebar .nav-link svg { margin: 0; }
+  .sidebar .sidebar-user { justify-content: center; padding: 14px 0; }
   .dashboard-grid { grid-template-columns: 1fr; }
-  .form-grid { grid-template-columns: repeat(2, 1fr); }
-  .content-area { padding: 18px 16px; }
-  .scale-labels, .q-options { grid-template-columns: repeat(4, 60px); }
+  .omr-top { grid-template-columns: 1fr; }
+}
+
+/* --- Mobile (≤ 640px) --- */
+@media (max-width: 640px) {
+  /* Allow full scroll on mobile */
+  html { font-size: 14px; }
+  body { height: auto; overflow: auto; overflow-x: hidden; }
+
+  /* Stack layout vertically */
+  .app-layout { flex-direction: column; height: auto; min-height: 100dvh; overflow: visible; }
+
+  /* Hide desktop sidebar */
+  .sidebar { display: none; }
+
+  /* Full-width main */
+  .main-area { width: 100%; overflow: visible; }
+
+  /* Topbar mobile */
+  .topbar {
+    position: sticky; top: 0; z-index: 150;
+    padding: 0 14px; height: 56px;
+  }
+  .topbar-area, .topbar-date { display: none; }
+  .breadcrumb { font-size: 1rem; }
+
+  /* Content scrollable */
+  .content-area {
+    padding: 16px 14px 90px;
+    overflow: visible;
+    height: auto;
+  }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    display: flex;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+    background: var(--primary-dark);
+    height: 64px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 -4px 20px rgba(0,0,0,.2);
+  }
+  .bottom-nav-item {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 3px; cursor: pointer;
+    color: rgba(255,255,255,.55);
+    font-size: .62rem; font-weight: 600;
+    transition: color .2s;
+    position: relative;
+    border: none; background: transparent;
+    padding: 6px 2px 10px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bottom-nav-item svg { width: 22px; height: 22px; }
+  .bottom-nav-item.active { color: #fff; }
+  .bottom-nav-item.active::before {
+    content: ''; position: absolute; top: 0; left: 20%; right: 20%;
+    height: 2.5px; background: #fff; border-radius: 0 0 3px 3px;
+  }
+  .bottom-nav-badge {
+    position: absolute; top: 6px; right: calc(50% - 18px);
+    background: var(--urgent); color: #fff;
+    font-size: .58rem; font-weight: 800;
+    min-width: 15px; height: 15px; border-radius: 99px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--primary-dark);
+    padding: 0 3px;
+  }
+
+  /* Stat grid 2 columns */
+  .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 14px; gap: 10px; }
+  .stat-value { font-size: 1.4rem; }
+  .stat-icon { width: 36px; height: 36px; }
+  .stat-icon svg { width: 18px; height: 18px; }
+
+  /* Dashboard charts stack */
+  .dashboard-grid { grid-template-columns: 1fr; gap: 14px; }
+  .donut-wrap { flex-direction: column; align-items: flex-start; }
+  .chart-wrap { min-height: 200px; }
+
+  /* Page header */
+  .page-header { gap: 12px; }
+  .page-title { font-size: 1.15rem; }
+  .page-header .btn { font-size: .82rem; padding: 8px 14px; }
+
+  /* Report grid */
+  .report-grid { grid-template-columns: 1fr; }
+  .report-grid .span2 { grid-column: span 1; }
+
+  /* Alerts */
+  .alerts-summary { flex-direction: column; gap: 8px; }
+  .alert-card { flex-wrap: wrap; gap: 10px; }
+  .alert-card-score { margin-left: auto; }
+
+  /* Patient table → card list */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .data-table { font-size: .78rem; min-width: 600px; }
+  .table-controls { flex-direction: column; align-items: stretch; gap: 8px; }
+  .search-wrap { max-width: 100%; }
+
+  /* Scan form */
+  .form-grid { grid-template-columns: 1fr; gap: 12px; }
+  .scan-id-body { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .scan-id-actions { flex-wrap: wrap; gap: 8px; width: 100%; }
+  .scan-id-actions .btn { flex: 1; justify-content: center; min-width: 0; }
+
+  /* Questions — scrollable scale */
+  .question-scale-header { display: none; }
+  .question-item { flex-wrap: wrap; gap: 8px; padding: 12px 0; }
+  .q-text { width: 100%; order: 1; }
+  .q-num { order: 0; }
+  .q-options {
+    order: 2; grid-template-columns: repeat(4, 1fr);
+    width: 100%; gap: 8px; margin-left: 0;
+  }
+  .q-opt label {
+    width: 100%; height: 36px; border-radius: 8px; font-size: .72rem;
+  }
+  .q-opt label::after { content: attr(title); font-size: .6rem; display: block; }
+
+  /* Result */
+  .result-score { font-size: 2.4rem; }
+  .result-actions { flex-direction: column; width: 100%; }
+  .result-actions .btn { width: 100%; justify-content: center; }
+
+  /* OMR modal */
+  .omr-modal { max-width: 100% !important; margin: 0; border-radius: 16px 16px 0 0; }
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .omr-top { grid-template-columns: 1fr; }
+  .omr-camera-box { aspect-ratio: 4/3; }
+
+  /* Modal */
+  .modal { border-radius: 16px 16px 0 0; max-height: 90dvh; }
+  .modal-overlay { align-items: flex-end; padding: 0; }
+
+  /* Filter */
+  .filter-group { width: 100%; }
+  .filter-btn { flex: 1; text-align: center; font-size: .78rem; padding: 7px 8px; }
+
+  /* Card footer */
+  .card-footer { flex-direction: column; gap: 8px; }
+  .card-footer .btn { width: 100%; justify-content: center; }
+}
+
+/* --- Small mobile (≤ 380px) --- */
+@media (max-width: 380px) {
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .stat-value { font-size: 1.2rem; }
+  .q-options { grid-template-columns: repeat(4, 1fr); gap: 4px; }
 }
 
 /* ===== SCAN ID CARD ===== */
